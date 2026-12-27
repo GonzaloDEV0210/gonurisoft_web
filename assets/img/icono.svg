@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="45 35 555 500" fill="none" role="img" aria-label="Logo de Gonuri Soft">
+  <!-- Trazo superior/izquierdo en azul marino corporativo -->
+  <path
+    d="M487 66H246C153 66 77 141 77 234C77 326 151 401 243 401H310L364 345H245C188 345 142 295 142 237C142 178 189 130 248 130H412C434 130 452 118 465 99L487 66Z"
+    fill="#0a111e"
+  />
+  <!-- Trazo inferior/derecho en azul eléctrico -->
+  <path
+    d="M282 212H548C561 212 570 225 566 238C562 252 554 270 544 287L448 440C425 478 386 503 341 503H169L212 456C220 448 230 444 241 444H336C361 444 384 431 397 409L474 284C478 278 474 270 467 270H236L282 212Z"
+    fill="#2563eb"
+  />
+</svg>

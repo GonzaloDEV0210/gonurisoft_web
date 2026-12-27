@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" fill="none" role="img" aria-label="Gonuri Soft">
+  <style>
+    .wordmark-main {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+      font-size: 96px;
+      letter-spacing: 6px;
+    }
+    .wordmark-sub {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 500;
+      font-size: 38px;
+      letter-spacing: 28px;
+    }
+  </style>
+  <!-- G -->
+  <path
+    d="M84 42H58C35.9 42 18 59.9 18 82V90C18 112.1 35.9 130 58 130H94V84H58V98H79V116H58C43.6 116 32 104.4 32 90V82C32 67.6 43.6 56 58 56H80C86.6 56 92 50.6 92 44V42H84Z"
+    fill="#0a111e"
+  />
+  <!-- O -->
+  <path
+    d="M158 40C132.6 40 112 60.6 112 86C112 111.4 132.6 132 158 132C183.4 132 204 111.4 204 86C204 60.6 183.4 40 158 40ZM158 117C140.9 117 127 103.1 127 86C127 68.9 140.9 55 158 55C175.1 55 189 68.9 189 86C189 103.1 175.1 117 158 117Z"
+    fill="#0a111e"
+  />
+  <!-- N (parte principal en #0a111e y acento azul #2563eb en el asta derecha) -->
+  <path
+    d="M226 130V42H242L294 112V130H278L240 78V130H226Z"
+    fill="#0a111e"
+  />
+  <path
+    d="M279 42H294V97L279 77V42Z"
+    fill="#2563eb"
+  />
+  <!-- U -->
+  <path
+    d="M320 42H335V94C335 107.3 345.7 117 359 117C372.3 117 383 107.3 383 94V42H398V94C398 115.5 380.5 132 359 132C337.5 132 320 115.5 320 94V42Z"
+    fill="#0a111e"
+  />
+  <!-- R -->
+  <path
+    d="M426 42H466C483.7 42 496 53.6 496 70C496 82.8 488.1 92.6 475.5 96.2L499 130H481L459 98H441V130H426V42ZM441 56V85H465C474.9 85 481 79.2 481 70.5C481 61.8 474.9 56 465 56H441Z"
+    fill="#0a111e"
+  />
+  <!-- I -->
+  <rect x="522" y="42" width="15" height="88" fill="#0a111e" />
+  <!-- SOFT -->
+  <text x="328" y="184" text-anchor="middle" fill="#0a111e" class="wordmark-sub">SOFT</text>
+</svg>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gonuri Soft | Desarrollo de Software a la Medida, SaaS y Páginas Web</title>
+  <meta
+    name="description"
+    content="Gonuri Soft: empresa especializada en desarrollo de software personalizado, alquiler de software en la nube (SaaS), diseño y desarrollo de páginas web y soluciones tecnológicas integrales."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/img/icono.svg" />
+
+  <!-- Tipografías corporativas: Plus Jakarta Sans (Bold, Medium) e Inter (Regular, SemiBold) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Barra de progreso de lectura superior -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navegación principal -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="navbar__brand" aria-label="Gonuri Soft - Inicio">
+        <img src="assets/img/icono-light.svg" alt="Icono Gonuri Soft" class="navbar__logo-icon" />
+        <img src="assets/img/nombre-light.svg" alt="Gonuri Soft" class="navbar__logo-name" />
+      </a>
+
+      <nav class="navbar__nav" id="navMenu" aria-label="Navegación principal">
+        <a href="#inicio" class="navbar__link">Inicio</a>
+        <a href="#servicios" class="navbar__link">Servicios</a>
+        <a href="#modelos" class="navbar__link">Modalidades</a>
+        <a href="#proceso" class="navbar__link">Proceso</a>
+        <a href="#tecnologia" class="navbar__link">Nosotros</a>
+        <a href="#contacto" class="navbar__cta">Solicitar Cotización</a>
+      </nav>
+
+      <button
+        class="navbar__toggle"
+        id="navToggle"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO TECNOLÓGICO ==================== -->
+    <section class="hero" id="inicio">
+      <canvas id="techCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__grid-overlay" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--primary" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--secondary" aria-hidden="true"></div>
+
+      <div class="container hero__container">
+        <div class="hero__content" data-reveal="up">
+          <div class="hero__badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Ingeniería de Software &amp; Plataformas SaaS</span>
+          </div>
+
+          <h1 class="hero__title">
+            Construimos el <span class="text-gradient">software</span> que impulsa el crecimiento de su empresa
+          </h1>
+
+          <p class="hero__subtitle">
+            En <strong>Gonuri Soft</strong> diseñamos y desarrollamos software a la medida, plataformas de alquiler en la nube (SaaS), páginas web profesionales y todo tipo de soluciones tecnológicas con altos estándares de calidad y seguridad.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#servicios" class="btn btn--primary">
+              <span>Explorar Servicios</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contacto" class="btn btn--outline-light">
+              <span>Agendar Asesoría</span>
+            </a>
+          </div>
+
+          <div class="hero__metrics">
+            <div class="metric-item">
+              <span class="metric-item__value" data-counter="99.9" data-suffix="%">0%</span>
+              <span class="metric-item__label">Disponibilidad en la nube</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-item__value" data-counter="100" data-suffix="%">0%</span>
+              <span class="metric-item__label">Adaptado a su negocio</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-item__value">24/7</span>
+              <span class="metric-item__label">Monitoreo y soporte</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel visual interactivo de tecnología -->
+        <div class="hero__visual" data-reveal="left">
+          <div class="tech-stage">
+            <!-- Tarjeta principal: Consola / Código en vivo -->
+            <div class="tech-card tech-card--code">
+              <div class="tech-card__header">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="tech-card__filename">gonuri-core.ts</span>
+                <span class="tech-card__status">● Compilado</span>
+              </div>
+              <pre class="tech-card__code"><code id="liveCodeDisplay"></code><span class="cursor-blink" aria-hidden="true">|</span></pre>
+            </div>
+
+            <!-- Tarjeta flotante: Estado SaaS / Cloud -->
+            <div class="tech-card tech-card--telemetry">
+              <div class="telemetry__top">
+                <img src="assets/img/icono-light.svg" alt="" class="telemetry__icon" aria-hidden="true" />
+                <div>
+                  <span class="telemetry__title">Plataforma SaaS Activa</span>
+                  <span class="telemetry__sub">Arquitectura Cloud Escalable</span>
+                </div>
+                <span class="telemetry__pill">En línea</span>
+              </div>
+              <div class="telemetry__bars" aria-hidden="true">
+                <span style="--h: 45%"></span>
+                <span style="--h: 70%"></span>
+                <span style="--h: 58%"></span>
+                <span style="--h: 88%"></span>
+                <span style="--h: 76%"></span>
+                <span style="--h: 95%"></span>
+                <span style="--h: 82%"></span>
+                <span style="--h: 100%"></span>
+              </div>
+              <div class="telemetry__footer">
+                <span>Latencia: <strong>14 ms</strong></span>
+                <span>Cifrado: <strong>TLS 1.3</strong></span>
+              </div>
+            </div>
+
+            <!-- Tarjeta flotante: Web & Software -->
+            <div class="tech-card tech-card--badge-float">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>Software Seguro &amp; Web Moderna</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indicador de scroll -->
+      <a href="#servicios" class="hero__scroll-hint" aria-label="Desplazarse hacia los servicios">
+        <span class="scroll-mouse">
+          <span class="scroll-wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ==================== MARQUEE TECNOLÓGICO ==================== -->
+    <section class="tech-marquee" aria-label="Tecnologías que utilizamos">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>Software a la Medida</span>
+          <span class="marquee-dot">•</span>
+          <span>Plataformas SaaS</span>
+          <span class="marquee-dot">•</span>
+          <span>Páginas Web Corporativas</span>
+          <span class="marquee-dot">•</span>
+          <span>Arquitectura Cloud</span>
+          <span class="marquee-dot">•</span>
+          <span>APIs e Integraciones</span>
+          <span class="marquee-dot">•</span>
+          <span>Aplicaciones Empresariales</span>
+          <span class="marquee-dot">•</span>
+          <span>Automatización de Procesos</span>
+          <span class="marquee-dot">•</span>
+          <span>Bases de Datos Escalables</span>
+          <span class="marquee-dot">•</span>
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <span>Software a la Medida</span>
+          <span class="marquee-dot">•</span>
+          <span>Plataformas SaaS</span>
+          <span class="marquee-dot">•</span>
+          <span>Páginas Web Corporativas</span>
+          <span class="marquee-dot">•</span>
+          <span>Arquitectura Cloud</span>
+          <span class="marquee-dot">•</span>
+          <span>APIs e Integraciones</span>
+          <span class="marquee-dot">•</span>
+          <span>Aplicaciones Empresariales</span>
+          <span class="marquee-dot">•</span>
+          <span>Automatización de Procesos</span>
+          <span class="marquee-dot">•</span>
+          <span>Bases de Datos Escalables</span>
+          <span class="marquee-dot">•</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICIOS ==================== -->
+    <section class="section services" id="servicios">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-eyebrow">Nuestros Servicios</span>
+          <h2 class="section-title">Soluciones tecnológicas claras, escalables y diseñadas para durar</h2>
+          <p class="section-description">
+            Cubrimos todo el ciclo de vida del software: desde la creación de sistemas exclusivos para su operación hasta plataformas en alquiler listas para usar y presencia web de alto nivel.
+          </p>
+        </div>
+
+        <div class="services__grid">
+          <!-- Servicio 1: Software Personalizado -->
+          <article class="service-card spotlight-card" data-reveal="up" data-delay="0">
+            <div class="service-card__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+                <line x1="14" y1="4" x2="10" y2="20"></line>
+              </svg>
+            </div>
+            <span class="service-card__tag">Desarrollo Exclusivo</span>
+            <h3 class="service-card__title">Software a la Medida</h3>
+            <p class="service-card__text">
+              Creamos sistemas diseñados específicamente para las reglas y procesos de su empresa. Usted obtiene el control total, sin depender de funciones genéricas que no necesita.
+            </p>
+            <ul class="service-card__list">
+              <li>Sistemas administrativos, inventarios y facturación</li>
+              <li>Automatización de tareas y reportes en tiempo real</li>
+              <li>Propiedad y escalabilidad según su crecimiento</li>
+            </ul>
+          </article>
+
+          <!-- Servicio 2: Alquiler de Software (SaaS) -->
+          <article class="service-card spotlight-card" data-reveal="up" data-delay="100">
+            <div class="service-card__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+              </svg>
+            </div>
+            <span class="service-card__tag">Modelo de Suscripción</span>
+            <h3 class="service-card__title">Alquiler de Software (SaaS)</h3>
+            <p class="service-card__text">
+              Acceda a herramientas digitales en la nube mediante una cuota periódica accesible. Nosotros nos encargamos de los servidores, copias de seguridad y actualizaciones.
+            </p>
+            <ul class="service-card__list">
+              <li>Implementación rápida sin inversión inicial elevada</li>
+              <li>Acceso seguro desde cualquier lugar y dispositivo</li>
+              <li>Mantenimiento técnico y mejoras continuas incluidas</li>
+            </ul>
+          </article>
+
+          <!-- Servicio 3: Desarrollo de Páginas Web -->
+          <article class="service-card spotlight-card" data-reveal="up" data-delay="200">
+            <div class="service-card__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <span class="service-card__tag">Presencia Digital</span>
+            <h3 class="service-card__title">Desarrollo de Páginas Web</h3>
+            <p class="service-card__text">
+              Construimos sitios web modernos, rápidos y elegantes que transmiten confianza desde el primer segundo y convierten visitantes en clientes reales.
+            </p>
+            <ul class="service-card__list">
+              <li>Sitios web corporativos y portales informativos</li>
+              <li>Páginas de aterrizaje y tiendas en línea (E-commerce)</li>
+              <li>Optimización para buscadores y diseño adaptable</li>
+            </ul>
+          </article>
+
+          <!-- Servicio 4: Todo lo relacionado con Software -->
+          <article class="service-card spotlight-card" data-reveal="up" data-delay="300">
+            <div class="service-card__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <path d="M9 1v3"></path><path d="M15 1v3"></path>
+                <path d="M9 20v3"></path><path d="M15 20v3"></path>
+                <path d="M20 9h3"></path><path d="M20 14h3"></path>
+                <path d="M1 9h3"></path><path d="M1 14h3"></path>
+              </svg>
+            </div>
+            <span class="service-card__tag">Ingeniería Integral</span>
+            <h3 class="service-card__title">Soluciones Completas de Software</h3>
+            <p class="service-card__text">
+              Atendemos cualquier necesidad tecnológica vinculada al software: desde conectar sistemas que ya utiliza hasta modernizar aplicaciones antiguas.
+            </p>
+            <ul class="service-card__list">
+              <li>Aplicaciones móviles, APIs e integración de sistemas</li>
+              <li>Migración a la nube y gestión de bases de datos</li>
+              <li>Consultoría tecnológica y soporte evolutivo</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODALIDADES INTERACTIVAS ==================== -->
+    <section class="section models" id="modelos">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-eyebrow">Elija la modalidad ideal</span>
+          <h2 class="section-title">¿Qué esquema se adapta mejor a su proyecto?</h2>
+          <p class="section-description">
+            Ya sea que busque un sistema propio construido desde cero, alquilar una solución lista en la nube o renovar su presencia web, tenemos una ruta clara para usted.
+          </p>
+        </div>
+
+        <div class="models__tabs" role="tablist" aria-label="Modalidades de servicio" data-reveal="up">
+          <button class="model-tab is-active" role="tab" aria-selected="true" data-model="custom">
+            Software a la Medida
+          </button>
+          <button class="model-tab" role="tab" aria-selected="false" data-model="saas">
+            Alquiler de Software (SaaS)
+          </button>
+          <button class="model-tab" role="tab" aria-selected="false" data-model="web">
+            Páginas y Portales Web
+          </button>
+        </div>
+
+        <div class="models__panel" id="modelPanel" data-reveal="up">
+          <div class="models__panel-content">
+            <span class="models__badge" id="modelBadge">Propiedad Exclusiva</span>
+            <h3 class="models__title" id="modelTitle">Software diseñado exactamente para su forma de trabajar</h3>
+            <p class="models__desc" id="modelDesc">
+              Ideal para empresas con procesos propios que requieren control total sobre sus datos, integraciones específicas y una herramienta que evolucione al ritmo de su negocio.
+            </p>
+            <div class="models__highlights" id="modelHighlights">
+              <div class="highlight-box">
+                <strong>Cero limitaciones</strong>
+                <span>Cada pantalla y función responde a una necesidad real de su equipo.</span>
+              </div>
+              <div class="highlight-box">
+                <strong>Integración total</strong>
+                <span>Conectamos el nuevo sistema con sus herramientas contables o administrativas actuales.</span>
+              </div>
+              <div class="highlight-box">
+                <strong>Escalabilidad garantizada</strong>
+                <span>Arquitectura preparada para crecer en usuarios, sucursales y volumen de datos.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="models__panel-visual">
+            <div class="architecture-diagram">
+              <div class="arch-node arch-node--top">
+                <span class="arch-node__dot"></span>
+                <span id="archTop">Requisitos de su Empresa</span>
+              </div>
+              <div class="arch-connector" aria-hidden="true"></div>
+              <div class="arch-node arch-node--center">
+                <img src="assets/img/icono-light.svg" alt="" class="arch-node__logo" aria-hidden="true" />
+                <span id="archCenter">Ingeniería Gonuri Soft</span>
+              </div>
+              <div class="arch-connector" aria-hidden="true"></div>
+              <div class="arch-node arch-node--bottom">
+                <span class="arch-node__dot arch-node__dot--blue"></span>
+                <span id="archBottom">Sistema Exclusivo en Producción</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROCESO DE INGENIERÍA ==================== -->
+    <section class="section process" id="proceso">
+      <div class="container">
+        <div class="section-header section-header--light" data-reveal="up">
+          <span class="section-eyebrow">Metodología</span>
+          <h2 class="section-title">Un proceso claro, transparente y sin sorpresas</h2>
+          <p class="section-description">
+            Trabajamos por etapas definidas para que usted conozca el avance real de su proyecto en todo momento, con entregas verificables y comunicación directa.
+          </p>
+        </div>
+
+        <div class="process__timeline">
+          <div class="process-step" data-reveal="up" data-delay="0">
+            <div class="process-step__number">01</div>
+            <h3 class="process-step__title">Diagnóstico y Planificación</h3>
+            <p class="process-step__text">
+              Escuchamos sus objetivos, analizamos sus procesos y definimos el alcance técnico, tiempos y presupuesto de forma clara.
+            </p>
+          </div>
+
+          <div class="process-step" data-reveal="up" data-delay="100">
+            <div class="process-step__number">02</div>
+            <h3 class="process-step__title">Diseño de Interfaz y Experiencia</h3>
+            <p class="process-step__text">
+              Diseñamos pantallas intuitivas y elegantes para que su equipo o sus clientes utilicen el sistema con total facilidad.
+            </p>
+          </div>
+
+          <div class="process-step" data-reveal="up" data-delay="200">
+            <div class="process-step__number">03</div>
+            <h3 class="process-step__title">Desarrollo y Control de Calidad</h3>
+            <p class="process-step__text">
+              Programamos con buenas prácticas, código limpio y pruebas rigurosas de seguridad y rendimiento antes de cada entrega.
+            </p>
+          </div>
+
+          <div class="process-step" data-reveal="up" data-delay="300">
+            <div class="process-step__number">04</div>
+            <h3 class="process-step__title">Despliegue y Acompañamiento</h3>
+            <p class="process-step__text">
+              Publicamos su software o página web en servidores confiables, capacitamos a su personal y brindamos soporte continuo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== IDENTIDAD Y GARANTÍA TECNOLÓGICA ==================== -->
+    <section class="section trust" id="tecnologia">
+      <div class="container trust__grid">
+        <div class="trust__brand-card" data-reveal="right">
+          <div class="brand-showcase">
+            <div class="brand-showcase__glow" aria-hidden="true"></div>
+            <img src="assets/img/icono.svg" alt="Símbolo Gonuri Soft" class="brand-showcase__icon" />
+            <img src="assets/img/nombre.svg" alt="Gonuri Soft" class="brand-showcase__name" />
+            <p class="brand-showcase__caption">
+              Tecnología diseñada con rigor técnico y enfoque humano.
+            </p>
+          </div>
+        </div>
+
+        <div class="trust__content" data-reveal="left">
+          <span class="section-eyebrow">Por qué Gonuri Soft</span>
+          <h2 class="section-title">Tecnología sólida explicada con claridad</h2>
+          <p class="trust__lead">
+            Creemos que el mejor software es el que resuelve problemas complejos de manera sencilla. Nos comprometemos con la estabilidad de su operación y el crecimiento de su empresa.
+          </p>
+
+          <div class="trust__pillars">
+            <div class="pillar">
+              <div class="pillar__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4>Seguridad y Respaldo</h4>
+                <p>Protección de datos, control de accesos y copias de seguridad automatizadas.</p>
+              </div>
+            </div>
+
+            <div class="pillar">
+              <div class="pillar__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h4>Alto Rendimiento</h4>
+                <p>Interfaces rápidas y servidores optimizados para operar sin interrupciones.</p>
+              </div>
+            </div>
+
+            <div class="pillar">
+              <div class="pillar__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4>Acompañamiento Directo</h4>
+                <p>Trato cercano, lenguaje claro y soporte técnico oportuno cuando lo necesite.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACTO ==================== -->
+    <section class="section contact" id="contacto">
+      <div class="container contact__grid">
+        <div class="contact__info" data-reveal="up">
+          <span class="section-eyebrow">Hablemos de su proyecto</span>
+          <h2 class="section-title">¿Listo para dar el siguiente paso tecnológico?</h2>
+          <p class="contact__text">
+            Cuéntenos qué necesita automatizar, alquilar o construir. Nuestro equipo evaluará su caso y le presentará una propuesta clara, formal y sin compromiso.
+          </p>
+
+          <div class="contact__cards">
+            <div class="contact-mini-card">
+              <span class="contact-mini-card__label">Atención Comercial</span>
+              <strong>contacto@gonurisoft.com</strong>
+            </div>
+            <div class="contact-mini-card">
+              <span class="contact-mini-card__label">Horario de Atención</span>
+              <strong>Lunes a Viernes · 9:00 a 18:00</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact__form" id="contactForm" data-reveal="up" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Nombre completo</label>
+              <input type="text" id="name" name="name" placeholder="Ej. Carlos Mendoza" required />
+            </div>
+            <div class="form-group">
+              <label for="company">Empresa o proyecto</label>
+              <input type="text" id="company" name="company" placeholder="Ej. Grupo Empresarial S.A." />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="nombre@empresa.com" required />
+            </div>
+            <div class="form-group">
+              <label for="service">Servicio de interés</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Seleccione una opción</option>
+                <option value="medida">Software a la Medida</option>
+                <option value="saas">Alquiler de Software (SaaS)</option>
+                <option value="web">Desarrollo de Página Web</option>
+                <option value="integral">Otro proyecto de Software</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Cuéntenos brevemente su necesidad</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="Describa qué desea lograr o qué problema desea resolver con tecnología..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">
+            <span>Enviar Solicitud</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logos">
+          <img src="assets/img/icono-light.svg" alt="Icono Gonuri Soft" class="footer__logo-icon" />
+          <img src="assets/img/nombre-light.svg" alt="Gonuri Soft" class="footer__logo-name" />
+        </div>
+        <p class="footer__tagline">
+          Desarrollo de software personalizado, alquiler de plataformas SaaS, páginas web y soluciones tecnológicas integrales.
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <div>
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#modelos">Modalidades</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#servicios">Software a la Medida</a></li>
+            <li><a href="#servicios">Alquiler SaaS</a></li>
+            <li><a href="#servicios">Páginas Web</a></li>
+            <li><a href="#contacto">Consultoría TI</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="currentYear">2026</span> Gonuri Soft. Todos los derechos reservados.</p>
+      <p class="footer__tech-note">Ingeniería de Software &amp; Arquitectura Cloud</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
