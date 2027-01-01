@@ -1140,6 +1140,8 @@ img {
 }
 
 .contact__form {
+  position: relative;
+  overflow: hidden;
   background-color: var(--color-white);
   border-radius: var(--radius-lg);
   padding: 38px;
@@ -1187,6 +1189,10 @@ img {
   box-shadow: 0 0 0 3px var(--color-blue-soft);
 }
 
+.form-group textarea {
+  resize: none;
+}
+
 .form-feedback {
   margin-top: 16px;
   font-size: 0.92rem;
@@ -1200,6 +1206,181 @@ img {
 
 .form-feedback.is-error {
   color: #dc2626;
+}
+
+/* Botón secundario oscuro */
+.btn--outline-dark {
+  background-color: transparent;
+  color: var(--color-navy);
+  border-color: var(--color-light-slate);
+}
+
+.btn--outline-dark:hover {
+  border-color: var(--color-blue);
+  color: var(--color-blue);
+  transform: translateY(-2px);
+}
+
+/* Overlay premium del formulario (Enviando / Éxito) */
+.form-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.form-overlay.is-sending,
+.form-overlay.is-success {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.form-overlay__state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  max-width: 380px;
+  animation: fadeUpModal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.form-overlay.is-sending .form-overlay__sending,
+.form-overlay.is-success .form-overlay__success {
+  display: flex;
+}
+
+.form-overlay__title {
+  font-size: 1.45rem;
+  color: var(--color-navy);
+  margin-bottom: 10px;
+}
+
+.form-overlay__desc {
+  font-size: 0.96rem;
+  color: var(--color-slate);
+  margin-bottom: 12px;
+}
+
+.form-overlay__hint {
+  font-size: 0.82rem;
+  color: var(--color-slate);
+  opacity: 0.88;
+  margin-bottom: 24px;
+}
+
+/* Spinner tecnológico de doble anillo */
+.tech-spinner {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+}
+
+.tech-spinner__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+}
+
+.tech-spinner__ring--outer {
+  border-top-color: var(--color-blue);
+  border-right-color: var(--color-blue);
+  animation: spinCW 1.1s linear infinite;
+}
+
+.tech-spinner__ring--inner {
+  inset: 10px;
+  border-bottom-color: var(--color-navy);
+  border-left-color: var(--color-light-slate);
+  animation: spinCCW 1.6s linear infinite;
+}
+
+.tech-spinner__logo {
+  width: 32px;
+  height: 32px;
+  animation: pulseScale 1.4s ease-in-out infinite;
+}
+
+/* Checkmark animado de éxito */
+.success-badge {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+}
+
+.success-badge__ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--color-blue-soft);
+  animation: successRipple 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.success-badge__svg {
+  width: 72px;
+  height: 72px;
+  position: relative;
+  z-index: 1;
+}
+
+.success-badge__circle {
+  stroke: var(--color-blue);
+  stroke-width: 2.5;
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  animation: drawStroke 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.success-badge__check {
+  stroke: var(--color-blue);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawStroke 0.45s 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes spinCW {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinCCW {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pulseScale {
+  0%, 100% { transform: scale(0.95); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes drawStroke {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes successRipple {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes fadeUpModal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ==================== FOOTER ==================== */

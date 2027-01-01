@@ -380,16 +380,45 @@ function initModelsTabs() {
 function initContactForm() {
   const form = document.getElementById('contactForm');
   const feedback = document.getElementById('formFeedback');
+  const overlay = document.getElementById('formOverlay');
+  const successText = document.getElementById('formSuccessText');
+  const resetBtn = document.getElementById('formResetBtn');
   if (!form || !feedback) return;
 
-  form.addEventListener('submit', (e) => {
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const submitLabel = submitBtn ? submitBtn.querySelector('span') : null;
+  const defaultBtnText = submitLabel ? submitLabel.textContent : 'Enviar Solicitud';
+
+  const setOverlayState = (state) => {
+    if (!overlay) return;
+    overlay.classList.remove('is-sending', 'is-success');
+    if (state) {
+      overlay.classList.add(state);
+      overlay.setAttribute('aria-hidden', 'false');
+    } else {
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+  };
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      setOverlayState(null);
+      feedback.className = 'form-feedback';
+      feedback.textContent = '';
+    });
+  }
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     feedback.className = 'form-feedback';
+    feedback.textContent = '';
 
     const name = form.name.value.trim();
+    const company = form.company.value.trim();
     const email = form.email.value.trim();
     const service = form.service.value;
     const message = form.message.value.trim();
+    const website = form.website ? form.website.value.trim() : '';
 
     if (!name || !email || !service || !message) {
       feedback.classList.add('is-error');
@@ -404,9 +433,42 @@ function initContactForm() {
       return;
     }
 
-    feedback.classList.add('is-success');
-    feedback.textContent = `Gracias, ${name}. Hemos recibido su solicitud y nuestro equipo se pondrá en contacto a la brevedad.`;
-    form.reset();
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Enviando...';
+    setOverlayState('is-sending');
+
+    try {
+      const response = await fetch('api/enviar.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, company, email, service, message, website }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.ok) {
+        if (successText) {
+          successText.textContent =
+            result.message ||
+            `Gracias, ${name}. Hemos recibido su solicitud y nuestro equipo se pondrá en contacto a la brevedad.`;
+        }
+        setOverlayState('is-success');
+        form.reset();
+      } else {
+        setOverlayState(null);
+        feedback.classList.add('is-error');
+        feedback.textContent =
+          result.message || 'No se pudo enviar la solicitud. Escríbanos a contacto@gonurisoft.com.';
+      }
+    } catch (err) {
+      setOverlayState(null);
+      feedback.classList.add('is-error');
+      feedback.textContent =
+        'No se pudo conectar con el servidor. Por favor escriba directamente a contacto@gonurisoft.com.';
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = defaultBtnText;
+    }
   });
 }
 

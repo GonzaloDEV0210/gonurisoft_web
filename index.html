@@ -130,7 +130,7 @@
                 <img src="assets/img/icono-light.svg" alt="" class="telemetry__icon" aria-hidden="true" />
                 <div>
                   <span class="telemetry__title">Plataforma SaaS Activa</span>
-                  <span class="telemetry__sub">Arquitectura Cloud Escalable</span>
+                  <span class="telemetry__sub">Plataforma en la Nube Escalable</span>
                 </div>
                 <span class="telemetry__pill">En línea</span>
               </div>
@@ -180,7 +180,7 @@
           <span class="marquee-dot">•</span>
           <span>Páginas Web Corporativas</span>
           <span class="marquee-dot">•</span>
-          <span>Arquitectura Cloud</span>
+          <span>Sistemas en la Nube</span>
           <span class="marquee-dot">•</span>
           <span>APIs e Integraciones</span>
           <span class="marquee-dot">•</span>
@@ -198,7 +198,7 @@
           <span class="marquee-dot">•</span>
           <span>Páginas Web Corporativas</span>
           <span class="marquee-dot">•</span>
-          <span>Arquitectura Cloud</span>
+          <span>Sistemas en la Nube</span>
           <span class="marquee-dot">•</span>
           <span>APIs e Integraciones</span>
           <span class="marquee-dot">•</span>
@@ -303,7 +303,7 @@
               Atendemos cualquier necesidad tecnológica vinculada al software: desde conectar sistemas que ya utiliza hasta modernizar aplicaciones antiguas.
             </p>
             <ul class="service-card__list">
-              <li>Aplicaciones móviles, APIs e integración de sistemas</li>
+              <li>APIs e integración entre sistemas existentes</li>
               <li>Migración a la nube y gestión de bases de datos</li>
               <li>Consultoría tecnológica y soporte evolutivo</li>
             </ul>
@@ -436,7 +436,7 @@
             <img src="assets/img/icono.svg" alt="Símbolo Gonuri Soft" class="brand-showcase__icon" />
             <img src="assets/img/nombre.svg" alt="Gonuri Soft" class="brand-showcase__name" />
             <p class="brand-showcase__caption">
-              Tecnología diseñada con rigor técnico y enfoque humano.
+              Tecnología que impulsa tu negocio
             </p>
           </div>
         </div>
@@ -502,16 +502,18 @@
           <div class="contact__cards">
             <div class="contact-mini-card">
               <span class="contact-mini-card__label">Atención Comercial</span>
-              <strong>contacto@gonurisoft.com</strong>
-            </div>
-            <div class="contact-mini-card">
-              <span class="contact-mini-card__label">Horario de Atención</span>
-              <strong>Lunes a Viernes · 9:00 a 18:00</strong>
+              <strong><a href="mailto:contacto@gonurisoft.com">contacto@gonurisoft.com</a></strong>
             </div>
           </div>
         </div>
 
         <form class="contact__form" id="contactForm" data-reveal="up" novalidate>
+          <!-- Campo trampa anti-spam (invisible para usuarios reales) -->
+          <div style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;" aria-hidden="true">
+            <label for="website">Sitio web</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
           <div class="form-row">
             <div class="form-group">
               <label for="name">Nombre completo</label>
@@ -560,6 +562,41 @@
           </button>
 
           <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+
+          <!-- Overlay premium de envío y confirmación -->
+          <div class="form-overlay" id="formOverlay" aria-hidden="true">
+            <!-- Estado: Enviando -->
+            <div class="form-overlay__state form-overlay__sending">
+              <div class="tech-spinner" aria-hidden="true">
+                <div class="tech-spinner__ring tech-spinner__ring--outer"></div>
+                <div class="tech-spinner__ring tech-spinner__ring--inner"></div>
+                <img src="assets/img/icono.svg" alt="" class="tech-spinner__logo" />
+              </div>
+              <h3 class="form-overlay__title">Enviando su solicitud...</h3>
+              <p class="form-overlay__desc">Transmitiendo su mensaje de forma segura a Gonuri Soft.</p>
+            </div>
+
+            <!-- Estado: Enviado con éxito -->
+            <div class="form-overlay__state form-overlay__success">
+              <div class="success-badge" aria-hidden="true">
+                <span class="success-badge__ripple"></span>
+                <svg class="success-badge__svg" viewBox="0 0 52 52">
+                  <circle class="success-badge__circle" cx="26" cy="26" r="24" fill="none" />
+                  <path class="success-badge__check" fill="none" d="M15 27l7 7 15-16" />
+                </svg>
+              </div>
+              <h3 class="form-overlay__title">¡Solicitud enviada con éxito!</h3>
+              <p class="form-overlay__desc" id="formSuccessText">
+                Hemos recibido su mensaje. Nuestro equipo se pondrá en contacto con usted a la brevedad.
+              </p>
+              <p class="form-overlay__hint">
+                Si no visualiza el correo de confirmación en su bandeja principal, le sugerimos revisar su carpeta de spam o correo no deseado.
+              </p>
+              <button type="button" class="btn btn--outline-dark" id="formResetBtn">
+                Enviar otra consulta
+              </button>
+            </div>
+          </div>
         </form>
       </div>
     </section>
@@ -575,6 +612,9 @@
         </div>
         <p class="footer__tagline">
           Desarrollo de software personalizado, alquiler de plataformas SaaS, páginas web y soluciones tecnológicas integrales.
+        </p>
+        <p class="footer__tagline" style="margin-top: 12px;">
+          <a href="mailto:contacto@gonurisoft.com" style="color: #e2e8f0; font-weight: 600;">contacto@gonurisoft.com</a>
         </p>
       </div>
 
@@ -602,7 +642,7 @@
 
     <div class="container footer__bottom">
       <p>&copy; <span id="currentYear">2026</span> Gonuri Soft. Todos los derechos reservados.</p>
-      <p class="footer__tech-note">Ingeniería de Software &amp; Arquitectura Cloud</p>
+      <p class="footer__tech-note">Ingeniería de Software &amp; Sistemas en la Nube</p>
     </div>
   </footer>
 
